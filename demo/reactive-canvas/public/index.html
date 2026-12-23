@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reactive Canvas</title>
+  <link rel="stylesheet" href="/theme-tokens.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Floating Minimal Top Controls -->
+    <div class="float-bar float-left">
+      <div id="spaceBreadcrumb" class="space-breadcrumb hidden"></div>
+      <select id="missionSelect" title="切换空间 / 画布"></select>
+      <button id="newMissionBtn" class="icon-pill-btn" type="button" title="新建空白根空间">+</button>
+      <button id="newChildSpaceBtn" class="icon-pill-btn" type="button" title="从当前 Space 派生子 Space（共享父底池）">↳ 子空间</button>
+      <button id="importUrlBtn" class="icon-pill-btn" type="button" title="导入外部网页为新 Space">🌐 导入网页</button>
+      <button id="quickRollbackBtn" class="icon-pill-btn" type="button" title="回退至上一帧">↺</button>
+    </div>
+
+    <div class="float-bar float-right">
+      <button id="toggleEditModeBtn" class="icon-pill-btn" type="button" title="切换修改模式 (Alt+E)">✎ 修改模式</button>
+      <button id="llmPillBtn" class="status-pill-btn" type="button" title="模型接口配置">
+        <span id="llmDot" class="dot"></span>
+        <span id="llmPillText">Mock</span>
+      </button>
+      <button id="toggleDrawerBtn" class="icon-pill-btn" type="button" title="展开/收起设置与研究面板">⚙ 面板</button>
+    </div>
+
+    <!-- Floating Top Banners (Guard / Signal Buffer / Circuit Breaker) -->
+    <div id="bannersHost" class="banners-float"></div>
+
+    <!-- Full-Viewport Pure White Free Spatial Canvas -->
+    <div id="canvasViewport" class="canvas-viewport">
+      <div id="spatialCanvas" class="spatial-canvas">
+        <div id="emptyCanvasHint" class="empty-canvas-hint"></div>
+        <div id="alignGuidesLayer" class="align-guides-layer" aria-hidden="true"></div>
+        <div id="marqueeBox" class="marquee-box" style="display:none;">
+          <span id="marqueeSizeTag" class="marquee-size-tag"></span>
+        </div>
+        <!-- Inline Draft Input Box rendered directly inside the user-drawn rectangle -->
+        <div id="inlineDraftCard" class="inline-draft-card hidden">
+          <div id="draftComposeView" class="draft-compose-view">
+            <textarea id="inlineDraftInput" class="inline-draft-textarea" placeholder="在此输入想要实现的内容（Enter 生成，Esc 取消）..."></textarea>
+            <div class="inline-draft-footer">
+              <div class="inline-draft-alts">
+                <button id="draftToSlotBtn" class="link-btn" type="button">放输入槽</button>
+                <button id="draftToNoteBtn" class="link-btn" type="button">纯文本</button>
+              </div>
+              <div class="inline-draft-actions">
+                <button id="draftCancelBtn" class="btn btn-xs" type="button">Esc</button>
+                <button id="draftSubmitBtn" class="btn btn-primary btn-xs" type="button">生成 ↵</button>
+              </div>
+            </div>
+          </div>
+          <div id="negotiateView" class="negotiate-view hidden">
+            <div class="neg-header">
+              <div class="neg-header-left">
+                <strong>方案对齐</strong>
+                <span id="negTargetBadge" class="pill"></span>
+              </div>
+              <button id="negCloseBtn" class="icon-btn" type="button" title="取消 (Esc)">✕</button>
+            </div>
+            <div id="negotiateReason" class="neg-reason"></div>
+            <div id="negotiateThread" class="neg-thread"></div>
+            <div id="negotiateLockWarn" class="neg-lock-warn hidden"></div>
+            <div id="negotiateOptions" class="neg-options"></div>
+            <div class="neg-followup-row">
+              <input id="negotiateFollowupInput" type="text" placeholder="补充约束或继续追问..." />
+              <button id="negotiateFollowupSendBtn" class="btn btn-xs" type="button">追问</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Silent Layer Breathing Capsules Dock -->
+    <div id="silentDock" class="silent-dock hidden" aria-label="静默层呼吸胶囊"></div>
+
+    <!-- Non-blocking post-creation refinement hint toast -->
+    <div id="refineToast" class="refine-toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Anchored Per-Window Multi-Turn Refinement Chat Popover -->
+    <div id="blockChatPopover" class="block-chat-popover hidden" role="dialog" aria-label="窗口多轮对话迭代">
+      <div class="bc-header">
+        <div class="bc-header-left">
+          <span class="bc-icon">💬</span>
+          <strong id="bcTitle" class="bc-title">多轮对话迭代</strong>
+          <span id="bcRoundBadge" class="pill">0 轮</span>
+        </div>
+        <div class="bc-header-actions">
+          <button id="bcClearBtn" class="icon-btn" type="button" title="清空当前窗口对话记录">清空</button>
+          <button id="bcCloseBtn" class="icon-btn" type="button" title="关闭 (Esc)">✕</button>
+        </div>
+      </div>
+      <div id="bcLockBar" class="bc-notice bc-lock hidden"></div>
+      <div id="bcErrorBar" class="bc-notice bc-error hidden"></div>
+      <div id="bcThread" class="bc-thread"></div>
+      <div class="bc-chips">
+        <button class="bc-chip" type="button" data-bc-prompt="让界面更简洁留白更舒服，保留现有功能">更简洁</button>
+        <button class="bc-chip" type="button" data-bc-prompt="增加一个实用的交互按钮（如重置或刷新）">加交互按钮</button>
+        <button class="bc-chip" type="button" data-bc-prompt="把强调色改成柔和绿色，提升辨识度">调整配色</button>
+        <button class="bc-chip" type="button" data-bc-prompt="字号调大一点，方便阅读">字号大一点</button>
+      </div>
+      <div class="bc-composer">
+        <textarea id="bcInput" rows="2" placeholder="说明想改进的地方或直接提问（Enter 发送，Shift+Enter 换行）..."></textarea>
+        <div class="bc-composer-footer">
+          <span id="bcStatusHint" class="bc-status-hint">每轮自动留存快照，可随时撤销</span>
+          <button id="bcSendBtn" class="btn btn-primary btn-xs" type="button">发送 ↵</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Right Drawer (Collapsed by default) -->
+    <aside id="sideDrawer" class="drawer hidden">
+      <div class="drawer-header">
+        <div class="drawer-tabs">
+          <button class="tab-btn active" data-tab="model" type="button">模型</button>
+          <button class="tab-btn" data-tab="mission" type="button">使命</button>
+          <button class="tab-btn" data-tab="signals" type="button">信号</button>
+          <button class="tab-btn" data-tab="records" type="button">记录</button>
+        </div>
+        <button id="closeDrawerBtn" class="icon-btn" type="button" title="收起面板">✕</button>
+      </div>
+      <div id="drawerContent" class="drawer-content"></div>
+    </aside>
+  </div>
+
+  <!-- Minimal New Canvas Modal -->
+  <div id="newMissionModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="row-between">
+        <strong>新建空白画布</strong>
+        <button id="closeNewMissionBtn" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="field-group">
+        <label>画布名称</label>
+        <input id="newMissionName" type="text" placeholder="例如：方案推演工作区" />
+      </div>
+      <div class="field-group">
+        <label>画布使命（可选）</label>
+        <textarea id="newMissionGoal" rows="3" placeholder="描述 AI 导演在这个画布下的响应方式..."></textarea>
+      </div>
+      <div class="row-between">
+        <span class="muted">创建后直接用鼠标拉框划区</span>
+        <button id="createMissionConfirmBtn" class="btn btn-primary" type="button">创建</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal External Web Import Modal -->
+  <div id="importUrlModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="row-between">
+        <strong>导入外部网页（Hybrid Import）</strong>
+        <button id="closeImportUrlBtn" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="field-group">
+        <label>外部网页 URL（本地或远程 HTTP/HTTPS）</label>
+        <input id="importUrlInput" type="url" placeholder="http://127.0.0.1:4173" />
+      </div>
+      <div class="field-group">
+        <label>呈现方式（多视图 Web 应用）</label>
+        <select id="importLayoutStyleSelect">
+          <option value="slice_1to1" selected>1:1 原样式多窗视觉切片（推荐）</option>
+          <option value="full_1to1">1:1 完整页面全尺寸镜像</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>分层导入策略</label>
+        <select id="importTierSelect">
+          <option value="auto" selected>自动判定（推荐）</option>
+          <option value="L3_host_app_wrap">L3 原壳包裹（保留交互与登录态）</option>
+          <option value="L2_schema_reshape">L2 数据/表单重塑</option>
+          <option value="L1_doc_split">L1 内容/文档拆窗</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>空间标题（可选）</label>
+        <input id="importSpaceTitleInput" type="text" placeholder="留空则自动读取网页标题" />
+      </div>
+      <div class="row-between">
+        <span class="muted">不修改原网页文件，次要内容沉入底部胶囊</span>
+        <button id="importUrlConfirmBtn" class="btn btn-primary" type="button">导入并挂载</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Block Edit Modal -->
+  <div id="editBlockModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="row-between">
+        <strong>编辑区块</strong>
+        <button id="closeEditBlockBtn" class="icon-btn" type="button">✕</button>
+      </div>
+      <input id="editBlockId" type="hidden" />
+      <div class="field-group">
+        <label>标题</label>
+        <input id="editBlockTitle" type="text" />
+      </div>
+      <div class="field-group">
+        <label id="editBlockBodyLabel">内容</label>
+        <textarea id="editBlockBody" rows="6"></textarea>
+      </div>
+      <div class="row-between">
+        <span class="muted">保存后标记为用户手改</span>
+        <button id="saveEditBlockBtn" class="btn btn-primary" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

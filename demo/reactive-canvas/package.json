@@ -1,0 +1,14 @@
+{
+  "name": "reactive-canvas-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Research demo for AI-Directed Reactive Canvas & SovereignPatchGuard",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/reactive-canvas.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

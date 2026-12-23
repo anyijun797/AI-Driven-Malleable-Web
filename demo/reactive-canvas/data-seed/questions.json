@@ -1,0 +1,357 @@
+[
+  {
+    "id": "gre-tc-01",
+    "exam": "GRE",
+    "type": "single_choice",
+    "section": "Verbal - Text Completion",
+    "prompt": "Although the historian's early essays were criticized as overly polemical, her latest biography adopts a remarkably ______ tone, weighing competing archival accounts without taking sides.",
+    "options": [
+      { "key": "A", "text": "dispassionate" },
+      { "key": "B", "text": "tendentious" },
+      { "key": "C", "text": "caustic" },
+      { "key": "D", "text": "dogmatic" },
+      { "key": "E", "text": "inflammatory" }
+    ],
+    "answer": "A",
+    "explanation": "句首 Although 提示前后转折：早期论文被批评为过于好辩的（polemical），最新传记则采用不偏不倚的（weighing competing accounts without taking sides）语气，对应 dispassionate（冷静客观的）。其余选项均为有偏见或激烈攻击性词汇。",
+    "tags": ["逻辑取反", "GRE填空"]
+  },
+  {
+    "id": "gre-tc-02",
+    "exam": "GRE",
+    "type": "single_choice",
+    "section": "Verbal - Text Completion",
+    "prompt": "Far from ______ the committee's concerns about budget shortfalls, the CFO's vague projection only deepened the members' anxiety.",
+    "options": [
+      { "key": "A", "text": "exacerbating" },
+      { "key": "B", "text": "allaying" },
+      { "key": "C", "text": "confirming" },
+      { "key": "D", "text": "magnifying" },
+      { "key": "E", "text": "eliciting" }
+    ],
+    "answer": "B",
+    "explanation": "Far from 表示“远非……反而……”，后半句说加深了焦虑（deepened anxiety），因此空格应填入与“加深焦虑”相反的“缓和、减轻（担忧）”，即 allaying。",
+    "tags": ["逻辑取反", "词汇盲区"]
+  },
+  {
+    "id": "gre-tc-03",
+    "exam": "GRE",
+    "type": "single_choice",
+    "section": "Verbal - Text Completion",
+    "prompt": "Because the newly discovered manuscript was written in a dialect that had left few surviving records, scholars found even its simplest passages ______.",
+    "options": [
+      { "key": "A", "text": "lucid" },
+      { "key": "B", "text": "hackneyed" },
+      { "key": "C", "text": "enigmatic" },
+      { "key": "D", "text": "pedestrian" },
+      { "key": "E", "text": "candid" }
+    ],
+    "answer": "C",
+    "explanation": "Because 提示因果同向：该方言几乎没有存世文献，因此学者连最简单的段落都觉得晦涩难解（enigmatic）。lucid（清晰的）正好相反。",
+    "tags": ["因果逻辑", "词汇盲区"]
+  },
+  {
+    "id": "gre-se-01",
+    "exam": "GRE",
+    "type": "multi_choice",
+    "section": "Verbal - Sentence Equivalence",
+    "prompt": "In contrast to grand monumental sculptures built to endure for centuries, the installation artist's ice pavilions are deliberately ______, melting completely within a single afternoon.",
+    "options": [
+      { "key": "A", "text": "ephemeral" },
+      { "key": "B", "text": "monolithic" },
+      { "key": "C", "text": "transient" },
+      { "key": "D", "text": "immutable" },
+      { "key": "E", "text": "ostentatious" },
+      { "key": "F", "text": "perennial" }
+    ],
+    "answer": ["A", "C"],
+    "explanation": "In contrast to 与 built to endure for centuries 对比，加上 melting within a single afternoon，空格需选表示“短暂的”同义词对：ephemeral 与 transient（immutable/perennial 均表永久）。",
+    "tags": ["六选二等价词", "逻辑取反"]
+  },
+  {
+    "id": "gre-se-02",
+    "exam": "GRE",
+    "type": "multi_choice",
+    "section": "Verbal - Sentence Equivalence",
+    "prompt": "Rather than relying on idealistic theories that ignore operational constraints, the director favored a ______ strategy focused on achievable quarterly targets.",
+    "options": [
+      { "key": "A", "text": "quixotic" },
+      { "key": "B", "text": "pragmatic" },
+      { "key": "C", "text": "ambiguous" },
+      { "key": "D", "text": "matter-of-fact" },
+      { "key": "E", "text": "esoteric" },
+      { "key": "F", "text": "capricious" }
+    ],
+    "answer": ["B", "D"],
+    "explanation": "Rather than 对立于 idealistic theories，且聚焦可实现的季度目标，需选“务实的”同义词对：pragmatic（务实的）与 matter-of-fact（讲求实际的）。quixotic 意为不切实际的。",
+    "tags": ["六选二等价词", "GRE填空"]
+  },
+  {
+    "id": "gre-quant-01",
+    "exam": "GRE",
+    "type": "single_choice",
+    "section": "Quant - Quantitative Comparison",
+    "prompt": "Given x is an integer and x^2 < 10.\nQuantity A: The greatest possible value of x\nQuantity B: The absolute value of the least possible value of x",
+    "options": [
+      { "key": "A", "text": "Quantity A is greater." },
+      { "key": "B", "text": "Quantity B is greater." },
+      { "key": "C", "text": "The two quantities are equal." },
+      { "key": "D", "text": "The relationship cannot be determined from the information given." }
+    ],
+    "answer": "C",
+    "explanation": "整数满足 x^2 < 10，则 x 可取 {-3, -2, -1, 0, 1, 2, 3}。最大值为 3（Quantity A = 3）；最小值为 -3，其绝对值 |-3| = 3（Quantity B = 3）。两者相等，选 C。",
+    "tags": ["Quant比大小", "正负号边界"]
+  },
+  {
+    "id": "gre-quant-02",
+    "exam": "GRE",
+    "type": "single_choice",
+    "section": "Quant - Problem Solving",
+    "prompt": "A research lab mixes 3 liters of a 20% saline solution with 2 liters of a 45% saline solution. What is the concentration of salt in the resulting mixture?",
+    "options": [
+      { "key": "A", "text": "28%" },
+      { "key": "B", "text": "30%" },
+      { "key": "C", "text": "32.5%" },
+      { "key": "D", "text": "35%" },
+      { "key": "E", "text": "36%" }
+    ],
+    "answer": "B",
+    "explanation": "总溶质量 = 3 × 0.20 + 2 × 0.45 = 0.60 + 0.90 = 1.50 升；总体积 = 3 + 2 = 5 升；浓度 = 1.50 / 5 = 30%。",
+    "tags": ["应用题", "加权平均"]
+  },
+  {
+    "id": "gre-quant-03",
+    "exam": "GRE",
+    "type": "numeric",
+    "section": "Quant - Numeric Entry",
+    "prompt": "If 4^(n+1) = 8^4, what is the value of n? (Enter an integer or fraction, e.g. 3/4 or 0.75)",
+    "answer": "5",
+    "explanation": "将底数统一为 2：4^(n+1) = (2^2)^(n+1) = 2^(2n+2)；8^4 = (2^3)^4 = 2^12。因此 2n + 2 = 12，解得 n = 5。",
+    "tags": ["指数运算", "数值填空"]
+  },
+  {
+    "id": "toefl-cw-01",
+    "exam": "TOEFL",
+    "type": "complete_words",
+    "section": "Reading - Complete the Words (2026)",
+    "prompt": "Complete the missing letters for each highlighted academic word in the passage (you may type either the remaining letters or the full word).",
+    "passage": "Urban wetlands play a vital role in storm water management. During heavy rainfall, dense vegetation slows surface runoff and helps [0] excess water before it floods residential streets. Furthermore, microorganisms living in wetland soil naturally filter pollutants, turning contaminated runoff into cleaner groundwater. Because these ecological [1] cost far less than concrete drainage tunnels, many city planners now consider wetland restoration a practical [2] for climate adaptation.",
+    "blanks": [
+      { "prefix": "accom", "hint": "accom_____ (容纳/调节)", "answer": "modate" },
+      { "prefix": "pheno", "hint": "pheno____ (现象复数)", "answer": "mena" },
+      { "prefix": "stra", "hint": "stra____ (策略)", "answer": "tegy" }
+    ],
+    "answer": ["modate", "mena", "tegy"],
+    "explanation": "第 1 空 accommodate（双 c 双 m，容纳吸收多余雨水）；第 2 空注意主语是 these ecological，需填复数 phenomena；第 3 空 strategy（单数，搭配 a practical）。",
+    "tags": ["拼写错误", "2026新题型"]
+  },
+  {
+    "id": "toefl-cw-02",
+    "exam": "TOEFL",
+    "type": "complete_words",
+    "section": "Reading - Complete the Words (2026)",
+    "prompt": "Complete the missing letters for each word in the campus research announcement.",
+    "passage": "Before entering the chemistry facility, all undergraduate assistants must complete a mandatory safety orientation. Regular [0] of fume hoods and emergency eyewash stations ensures a reliable laboratory environment. In addition, students who wish to operate the spectrometer independently must obtain prior [1] from their faculty advisor, as passing the online quiz alone is not a sufficient [2] for solo lab access.",
+    "blanks": [
+      { "prefix": "main", "hint": "main_______ (维护)", "answer": "tenance" },
+      { "prefix": "con", "hint": "con____ (同意/许可)", "answer": "sent" },
+      { "prefix": "prere", "hint": "prere_______ (先决条件)", "answer": "quisite" }
+    ],
+    "answer": ["tenance", "sent", "quisite"],
+    "explanation": "第 1 空 maintenance（注意不是 maintainance，中间为 ten）；第 2 空 consent（许可）；第 3 空 prerequisite（先决条件）。",
+    "tags": ["拼写错误", "校园场景"]
+  },
+  {
+    "id": "toefl-cw-03",
+    "exam": "TOEFL",
+    "type": "complete_words",
+    "section": "Reading - Complete the Words (2026)",
+    "prompt": "Complete the missing letters in this short summary of an astronomy lecture.",
+    "passage": "For decades, astronomers debated whether liquid water once flowed across the Martian surface. High-resolution images of ancient river deltas recently helped [0] earlier geological models. Although surface temperatures on Mars [1] dramatically between day and night, scientists reached a broad [2] that transient liquid flows shaped several major valleys billions of years ago.",
+    "blanks": [
+      { "prefix": "corro", "hint": "corro______ (证实)", "answer": "borate" },
+      { "prefix": "fluc", "hint": "fluc_____ (波动)", "answer": "tuate" },
+      { "prefix": "con", "hint": "con______ (共识)", "answer": "sensus" }
+    ],
+    "answer": ["borate", "tuate", "sensus"],
+    "explanation": "第 1 空 corroborate（双 r，证实理论模型）；第 2 空 fluctuate（波动）；第 3 空 consensus（注意是 s-e-n-s-u-s，不是 concensus）。",
+    "tags": ["拼写错误", "学术词汇"]
+  },
+  {
+    "id": "toefl-bs-01",
+    "exam": "TOEFL",
+    "type": "build_sentence",
+    "section": "Writing - Build a Sentence (2026)",
+    "prompt": "Arrange the word blocks below to form a grammatically correct sentence that politely asks a professor for clarification.",
+    "tokens": ["Could you", "clarify", "whether", "the midterm essay", "requires", "primary sources?"],
+    "answer": "Could you clarify whether the midterm essay requires primary sources?",
+    "explanation": "宾语从句必须使用陈述语序：Could you clarify + whether + 主语 (the midterm essay) + 谓语 (requires) + 宾语 (primary sources)?",
+    "tags": ["语序与从句", "2026新题型"]
+  },
+  {
+    "id": "toefl-bs-02",
+    "exam": "TOEFL",
+    "type": "build_sentence",
+    "section": "Writing - Build a Sentence (2026)",
+    "prompt": "Build a formal sentence describing the outcome of the curriculum update.",
+    "tokens": ["Not only", "did the revised curriculum", "improve", "data literacy,", "but it also", "boosted", "student engagement."],
+    "answer": "Not only did the revised curriculum improve data literacy, but it also boosted student engagement.",
+    "explanation": "Not only 置于句首引导部分倒装，助动词 did 需提前至主语 the revised curriculum 之前，后面紧接动词原形 improve。",
+    "tags": ["倒装句型", "2026新题型"]
+  },
+  {
+    "id": "toefl-rd-01",
+    "exam": "TOEFL",
+    "type": "single_choice",
+    "section": "Reading - Read in Daily Life (2026)",
+    "prompt": "Read the campus library notice below and answer the question:\n\"Starting Monday, the 3rd-floor Quiet Study Wing will close at 6:00 PM for HVAC duct cleaning. Students needing late-night silent seating may reserve individual pods on the 2nd floor via the Portal; walk-ins after 8:00 PM will be directed to the North Annex.\"\n\nWhat should a student do if they arrive at 8:30 PM without a reservation and want a quiet place to study?",
+    "options": [
+      { "key": "A", "text": "Wait on the 3rd floor until duct cleaning finishes." },
+      { "key": "B", "text": "Use an unreserved individual pod on the 2nd floor." },
+      { "key": "C", "text": "Go to the North Annex." },
+      { "key": "D", "text": "Email the library staff to reopen the 3rd-floor wing." }
+    ],
+    "answer": "C",
+    "explanation": "通知明确写明：walk-ins after 8:00 PM will be directed to the North Annex（晚上 8 点后未预约的临时入馆者将被引导至 North Annex）。",
+    "tags": ["生活化阅读", "细节定位"]
+  },
+  {
+    "id": "toefl-rd-02",
+    "exam": "TOEFL",
+    "type": "single_choice",
+    "section": "Reading - Read in Daily Life (2026)",
+    "prompt": "Read the email excerpt from a graduate coordinator:\n\"Please note that while the fellowship covers full tuition and health insurance, travel stipends for summer conferences are reimbursed only if receipts are uploaded within 14 days of returning.\"\n\nUnder what condition will a student receive reimbursement for conference travel?",
+    "options": [
+      { "key": "A", "text": "If they apply before the semester tuition deadline." },
+      { "key": "B", "text": "If they submit receipts within two weeks after the conference ends." },
+      { "key": "C", "text": "If they waive their summer health insurance coverage." },
+      { "key": "D", "text": "Travel stipends are never covered by the fellowship." }
+    ],
+    "answer": "B",
+    "explanation": "14 days of returning 同义替换为 within two weeks after the conference ends。",
+    "tags": ["生活化阅读", "同义替换"]
+  },
+  {
+    "id": "toefl-rd-03",
+    "exam": "TOEFL",
+    "type": "single_choice",
+    "section": "Reading - Academic Passage",
+    "prompt": "Passage excerpt: \"Early studies assumed that deep-sea hydrothermal vents were biological deserts because sunlight cannot penetrate past 200 meters. However, submersible expeditions in 1977 revealed thriving ecosystems powered not by photosynthesis, but by chemosynthetic bacteria oxidizing hydrogen sulfide.\"\n\nWhy does the author mention sunlight not penetrating past 200 meters?",
+    "options": [
+      { "key": "A", "text": "To explain why early researchers expected deep-sea vents to lack life." },
+      { "key": "B", "text": "To show how submersible cameras were damaged by water pressure." },
+      { "key": "C", "text": "To argue that photosynthesis occurs faster near hydrothermal vents." },
+      { "key": "D", "text": "To prove that hydrogen sulfide blocks ocean light." }
+    ],
+    "answer": "A",
+    "explanation": "修辞目的题：because sunlight cannot penetrate past 200 meters 直接解释了前句“为何早期研究假设深海热液口是生物荒漠”。",
+    "tags": ["修辞目的", "学术阅读"]
+  },
+  {
+    "id": "det-rs-01",
+    "exam": "DET",
+    "type": "read_select",
+    "section": "Read and Select",
+    "prompt": "Is the word below a real English word?",
+    "word": "resilient",
+    "answer": true,
+    "explanation": "resilient 是真实高频英语形容词，意为“有弹性的；适应力强的”。",
+    "tags": ["真假词辨认", "词汇"]
+  },
+  {
+    "id": "det-rs-02",
+    "exam": "DET",
+    "type": "read_select",
+    "section": "Read and Select",
+    "prompt": "Is the word below a real English word?",
+    "word": "uncompatable",
+    "answer": false,
+    "explanation": "这是伪词（拼写干扰项）。正确的真实英语单词是 incompatible（不相容的），而非 uncompatable。",
+    "tags": ["真假词辨认", "拼写干扰"]
+  },
+  {
+    "id": "det-rs-03",
+    "exam": "DET",
+    "type": "read_select",
+    "section": "Read and Select",
+    "prompt": "Is the word below a real English word?",
+    "word": "indispensable",
+    "answer": true,
+    "explanation": "indispensable 是真实英语单词（注意结尾是 -able），意为“不可或缺的”。",
+    "tags": ["真假词辨认", "拼写干扰"]
+  },
+  {
+    "id": "det-fb-01",
+    "exam": "DET",
+    "type": "fill_blank",
+    "section": "Fill in the Blanks",
+    "prompt": "Complete the missing word in the sentence.",
+    "passage": "Designers and engineers need to [0] closely from the earliest prototype stage so that technical constraints are addressed early.",
+    "blanks": [
+      { "prefix": "colla", "hint": "colla______ (合作)", "answer": "borate" }
+    ],
+    "answer": ["borate"],
+    "explanation": "collaborate（合作），注意双 l。",
+    "tags": ["拼写补全", "DET词汇"]
+  },
+  {
+    "id": "det-fb-02",
+    "exam": "DET",
+    "type": "fill_blank",
+    "section": "Fill in the Blanks",
+    "prompt": "Complete the missing word in the sentence.",
+    "passage": "Taking brief walks between intensive study blocks is [0] for long-term focus and memory retention.",
+    "blanks": [
+      { "prefix": "bene", "hint": "bene______ (有益的)", "answer": "ficial" }
+    ],
+    "answer": ["ficial"],
+    "explanation": "beneficial（有益的），注意后缀是 -cial，切勿拼成 -tial。",
+    "tags": ["拼写补全", "易错后缀"]
+  },
+  {
+    "id": "det-fb-03",
+    "exam": "DET",
+    "type": "fill_blank",
+    "section": "Fill in the Blanks",
+    "prompt": "Complete the missing word in the sentence.",
+    "passage": "Traffic across the downtown bridge was delayed for an hour; [0], several speakers arrived after the keynote session had begun.",
+    "blanks": [
+      { "prefix": "conse", "hint": "conse_______ (因此)", "answer": "quently" }
+    ],
+    "answer": ["quently"],
+    "explanation": "consequently（因此；所以），由前句交通延误推出后句演讲者迟到。",
+    "tags": ["拼写补全", "逻辑连接词"]
+  },
+  {
+    "id": "det-ir-01",
+    "exam": "DET",
+    "type": "single_choice",
+    "section": "Interactive Reading - Select the Best Sentence",
+    "prompt": "Read the short passage and choose the sentence that best fits the [GAP]:\n\"Community gardens in dense cities offer more than fresh produce. [GAP] Neighbors who rarely spoke in apartment elevators often exchange gardening tips and build lasting friendships across generations.\"\n\nWhich sentence best fills [GAP]?",
+    "options": [
+      { "key": "A", "text": "However, soil contamination makes urban farming completely impossible." },
+      { "key": "B", "text": "They also serve as informal social hubs that strengthen neighborhood ties." },
+      { "key": "C", "text": "Supermarkets generally sell vegetables at lower wholesale prices." },
+      { "key": "D", "text": "Most apartment buildings prohibit residents from keeping indoor plants." }
+    ],
+    "answer": "B",
+    "explanation": "前句说社区菜园不仅提供新鲜农产品（more than），后句举例邻居借此交流并建立跨代友谊，B 选项（它们也充当加强邻里联系的社交枢纽）承上启下。",
+    "tags": ["互动阅读", "句意衔接"]
+  },
+  {
+    "id": "det-ir-02",
+    "exam": "DET",
+    "type": "single_choice",
+    "section": "Interactive Reading - Title Selection",
+    "prompt": "Passage: \"Unlike passive flashcard reading, retrieval practice forces the brain to reconstruct information from memory. Even when recall initially feels effortful or fails, attempting to retrieve an answer primes the brain to encode corrections much more deeply once feedback is shown.\"\n\nSelect the best title for this passage:",
+    "options": [
+      { "key": "A", "text": "Why Passive Rereading Beats Active Recall" },
+      { "key": "B", "text": "How Effortful Retrieval Strengthens Memory" },
+      { "key": "C", "text": "The History of Paper Flashcards" },
+      { "key": "D", "text": "Avoiding Mistakes During Exam Preparation" }
+    ],
+    "answer": "B",
+    "explanation": "短文核心说明主动提取（retrieval practice）即使费力或暂时失败，也能强化大脑对反馈信息的深度编码，对应 B 选项。",
+    "tags": ["互动阅读", "主旨标题"]
+  }
+]
