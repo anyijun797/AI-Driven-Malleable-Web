@@ -9,6 +9,7 @@ node_modules/
 # Local runtime state & logs
 demo/reactive-canvas/data/
 COLLAB_LOG.md
+GEMINI.md
 *.log
 npm-debug.log*
 
